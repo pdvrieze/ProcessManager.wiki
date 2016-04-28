@@ -1,22 +1,22 @@
 # REST methods for nl.adaptivity.process.engine.servlet.ServletProcessEngine
 
 
-| Method                                            | HTTP   | Path                                    | Description                                 |
-|---------------------------------------------------|--------|-----------------------------------------|---------------------------------------------|
-| [getProcesModelRefs](#getProcesModelRefs)         | GET    | /processModels?                         |                                             |
-| [getProcessModel](#getProcessModel)               | GET    | /processModels/${handle}?               |                                             |
-| [updateProcessModel](#updateProcessModel)         | POST   | /processModels/${handle}?               |                                             |
-| [postProcessModel](#postProcessModel)             | POST   | /processModels?                         |                                             |
-| [renameProcess](#renameProcess)                   | POST   | /processModels/${handle}?               |                                             |
-| [deleteProcess](#deleteProcess)                   | DELETE | /processModels/${handle}?               |                                             |
-| [startProcess](#startProcess)                     | POST   | /processModels/${handle}?op=newInstance | Create a new process instance and start it. |
-| [getProcesInstanceRefs](#getProcesInstanceRefs)   | GET    | /processInstances?                      |                                             |
-| [getProcessInstance](#getProcessInstance)         | GET    | /processInstances/${handle}?            |                                             |
-| [tickleProcessInstance](#tickleProcessInstance)   | GET    | /processInstances/${handle}?op=tickle   |                                             |
-| [cancelProcessInstance](#cancelProcessInstance)   | DELETE | /processInstances/${handle}?            |                                             |
-| [getProcessNodeInstance](#getProcessNodeInstance) | GET    | /tasks/${handle}?                       |                                             |
-| [updateTaskState](#updateTaskState)               | POST   | /tasks/${handle}?state                  |                                             |
-| [finishTask](#finishTask)                         | POST   | /tasks/${handle}?state=Complete         |                                             |
+| Method                                            | HTTP   | Path                                    | Description                                                             |
+|---------------------------------------------------|--------|-----------------------------------------|-------------------------------------------------------------------------|
+| [getProcesModelRefs](#getProcesModelRefs)         | GET    | /processModels?                         |                                                                         |
+| [getProcessModel](#getProcessModel)               | GET    | /processModels/${handle}?               | Get the full process model content for the model with the given handle. |
+| [updateProcessModel](#updateProcessModel)         | POST   | /processModels/${handle}?               | Update the process model with the given handle.                         |
+| [postProcessModel](#postProcessModel)             | POST   | /processModels?                         | Add a process model to the system.                                      |
+| [renameProcess](#renameProcess)                   | POST   | /processModels/${handle}?               | Rename the given process model.                                         |
+| [deleteProcess](#deleteProcess)                   | DELETE | /processModels/${handle}?               | Delete the process model.                                               |
+| [startProcess](#startProcess)                     | POST   | /processModels/${handle}?op=newInstance | Create a new process instance and start it.                             |
+| [getProcesInstanceRefs](#getProcesInstanceRefs)   | GET    | /processInstances?                      | Get a list of all process instances owned by the current user.          |
+| [getProcessInstance](#getProcessInstance)         | GET    | /processInstances/${handle}?            | Get the given process instance.                                         |
+| [tickleProcessInstance](#tickleProcessInstance)   | GET    | /processInstances/${handle}?op=tickle   | Cause the process instance state to be re-evaluated.                    |
+| [cancelProcessInstance](#cancelProcessInstance)   | DELETE | /processInstances/${handle}?            | Cancel the process instance execution.                                  |
+| [getProcessNodeInstance](#getProcessNodeInstance) | GET    | /tasks/${handle}?                       | Get the information for a specific task.                                |
+| [updateTaskState](#updateTaskState)               | POST   | /tasks/${handle}?state                  | Update the state of a task.                                             |
+| [finishTask](#finishTask)                         | POST   | /tasks/${handle}?state=Complete         | finish a task.                                                          |
 
 
 ## <a name="getProcesModelRefs">getProcesModelRefs</a>
@@ -27,7 +27,7 @@
 
 | Parameter | Param type | Data Type        | Description |
 |-----------|------------|------------------|-------------|
-| return    |            | ProcessModelRefs |             |
+| return    |            | SerializableList |             |
 
 ## <a name="getProcessModel">getProcessModel</a>
 
@@ -35,11 +35,11 @@
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type        | Description |
-|-----------|------------|------------------|-------------|
-| handle    | VAR        | long             |             |
-| user      | PRINCIPAL  | Principal        |             |
-| return    |            | ProcessModelImpl |             |
+| Parameter | Param type | Data Type        | Description                             |
+|-----------|------------|------------------|-----------------------------------------|
+| handle    | VAR        | long             | The handle of the process model         |
+| user      | PRINCIPAL  | Principal        | The user whose permissions are verified |
+| return    |            | ProcessModelImpl | The process model                       |
 
 ## <a name="updateProcessModel">updateProcessModel</a>
 
@@ -47,12 +47,12 @@
 
 ### Actual parameters
 
-| Parameter     | Param type | Data Type       | Description |
-|---------------|------------|-----------------|-------------|
-| handle        | VAR        | long            |             |
-| processUpload | ATTACHMENT | DataHandler     |             |
-| user          | PRINCIPAL  | Principal       |             |
-| return        |            | ProcessModelRef |             |
+| Parameter     | Param type | Data Type       | Description                                                                             |
+|---------------|------------|-----------------|-----------------------------------------------------------------------------------------|
+| handle        | VAR        | long            | The model handle                                                                        |
+| processUpload | ATTACHMENT | DataHandler     | The actual new model                                                                    |
+| user          | PRINCIPAL  | Principal       | The user performing the update. This will be verified against ownership and permissions |
+| return        |            | ProcessModelRef | A reference to the model. This may include a newly generated uuid if not was provided.  |
 
 ## <a name="postProcessModel">postProcessModel</a>
 
@@ -60,11 +60,11 @@
 
 ### Actual parameters
 
-| Parameter     | Param type | Data Type       | Description |
-|---------------|------------|-----------------|-------------|
-| processUpload | ATTACHMENT | DataHandler     |             |
-| owner         | PRINCIPAL  | Principal       |             |
-| return        |            | ProcessModelRef |             |
+| Parameter     | Param type | Data Type       | Description                                                               |
+|---------------|------------|-----------------|---------------------------------------------------------------------------|
+| processUpload | ATTACHMENT | DataHandler     | The process model to add.                                                 |
+| owner         | PRINCIPAL  | Principal       | The creator/owner of the model.                                           |
+| return        |            | ProcessModelRef | A reference to the model with handle and a new uuid if none was provided. |
 
 ## <a name="renameProcess">renameProcess</a>
 
@@ -72,12 +72,12 @@
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type | Description |
-|-----------|------------|-----------|-------------|
-| handle    | VAR        | long      |             |
-| name      | QUERY      | String    |             |
-| user      | PRINCIPAL  | Principal |             |
-| return    |            | void      |             |
+| Parameter | Param type | Data Type | Description                     |
+|-----------|------------|-----------|---------------------------------|
+| handle    | VAR        | long      | The handle to the model         |
+| name      | QUERY      | String    | The new name                    |
+| user      | PRINCIPAL  | Principal | The user performing the action. |
+| return    |            | void      |                                 |
 
 ## <a name="deleteProcess">deleteProcess</a>
 
@@ -85,11 +85,11 @@
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type | Description |
-|-----------|------------|-----------|-------------|
-| handle    | VAR        | long      |             |
-| user      | PRINCIPAL  | Principal |             |
-| return    |            | void      |             |
+| Parameter | Param type | Data Type | Description                                 |
+|-----------|------------|-----------|---------------------------------------------|
+| handle    | VAR        | long      | The handle of the process model to delete   |
+| user      | PRINCIPAL  | Principal | A user with permission to delete the model. |
+| return    |            | void      |                                             |
 
 ## <a name="startProcess">startProcess</a>
 
@@ -113,15 +113,16 @@ These will determine the actual method invoked, more specific over less specific
 | return    |            | XmlHandle | A handle to the process                                                                                                                      |
 
 ## <a name="getProcesInstanceRefs">getProcesInstanceRefs</a>
+Get a list of all process instances owned by the current user. This will provide
 
 **Path**: /processInstances
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type  | Description |
-|-----------|------------|------------|-------------|
-| owner     | PRINCIPAL  | Principal  |             |
-| return    |            | Collection |             |
+| Parameter | Param type | Data Type  | Description                  |
+|-----------|------------|------------|------------------------------|
+| owner     | PRINCIPAL  | Principal  | The user.                    |
+| return    |            | Collection | A list of process instances. |
 
 ## <a name="getProcessInstance">getProcessInstance</a>
 
@@ -129,13 +130,14 @@ These will determine the actual method invoked, more specific over less specific
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type       | Description |
-|-----------|------------|-----------------|-------------|
-| handle    | VAR        | long            |             |
-| user      | PRINCIPAL  | Principal       |             |
-| return    |            | ProcessInstance |             |
+| Parameter | Param type | Data Type       | Description                              |
+|-----------|------------|-----------------|------------------------------------------|
+| handle    | VAR        | long            | The handle of the instance.              |
+| user      | PRINCIPAL  | Principal       | A user with permission to see the model. |
+| return    |            | ProcessInstance | The full process instance.               |
 
 ## <a name="tickleProcessInstance">tickleProcessInstance</a>
+Cause the process instance state to be re-evaluated. For failed service
 
 **Path**: /processInstances/${handle}
 
@@ -148,23 +150,24 @@ These will determine the actual method invoked, more specific over less specific
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type | Description |
-|-----------|------------|-----------|-------------|
-| handle    | VAR        | long      |             |
-| user      | PRINCIPAL  | Principal |             |
-| return    |            | String    |             |
+| Parameter | Param type | Data Type | Description                          |
+|-----------|------------|-----------|--------------------------------------|
+| handle    | VAR        | long      | The handle of the instance           |
+| user      | PRINCIPAL  | Principal | A user with appropriate permissions. |
+| return    |            | String    | A string indicating success.         |
 
 ## <a name="cancelProcessInstance">cancelProcessInstance</a>
+Cancel the process instance execution. This will cause all aspects of the
 
 **Path**: /processInstances/${handle}
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type       | Description |
-|-----------|------------|-----------------|-------------|
-| handle    | VAR        | long            |             |
-| user      | PRINCIPAL  | Principal       |             |
-| return    |            | ProcessInstance |             |
+| Parameter | Param type | Data Type       | Description                                    |
+|-----------|------------|-----------------|------------------------------------------------|
+| handle    | VAR        | long            | The instance to cancel                         |
+| user      | PRINCIPAL  | Principal       | A user with permission to cancel the instance. |
+| return    |            | ProcessInstance | The instance that was cancelled.               |
 
 ## <a name="getProcessNodeInstance">getProcessNodeInstance</a>
 
@@ -172,11 +175,11 @@ These will determine the actual method invoked, more specific over less specific
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type              | Description |
-|-----------|------------|------------------------|-------------|
-| handle    | VAR        | long                   |             |
-| user      | PRINCIPAL  | Principal              |             |
-| return    |            | XmlProcessNodeInstance |             |
+| Parameter | Param type | Data Type              | Description                         |
+|-----------|------------|------------------------|-------------------------------------|
+| handle    | VAR        | long                   | The handle of the task              |
+| user      | PRINCIPAL  | Principal              | A user with appropriate permissions |
+| return    |            | XmlProcessNodeInstance | the task                            |
 
 ## <a name="updateTaskState">updateTaskState</a>
 
@@ -191,14 +194,15 @@ These will determine the actual method invoked, more specific over less specific
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type                              | Description |
-|-----------|------------|----------------------------------------|-------------|
-| handle    | VAR        | long                                   |             |
-| state     | QUERY      | IProcessNodeInstance.NodeInstanceState |             |
-| user      | PRINCIPAL  | Principal                              |             |
-| return    |            | IProcessNodeInstance.NodeInstanceState |             |
+| Parameter | Param type | Data Type                              | Description                                                                                                                                 |
+|-----------|------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| handle    | VAR        | long                                   | Handle of the task to update                                                                                                                |
+| state     | QUERY      | IProcessNodeInstance.NodeInstanceState | The new state                                                                                                                               |
+| user      | PRINCIPAL  | Principal                              | A user with appropriate permissions                                                                                                         |
+| return    |            | IProcessNodeInstance.NodeInstanceState | the new state of the task. This may be different than requested, for example due to engine semantics. (either further, or no change at all) |
 
 ## <a name="finishTask">finishTask</a>
+finish a task. Process aware services will need to call this to signal
 
 **Path**: /tasks/${handle}
 
@@ -211,12 +215,12 @@ These will determine the actual method invoked, more specific over less specific
 
 ### Actual parameters
 
-| Parameter | Param type | Data Type                              | Description |
-|-----------|------------|----------------------------------------|-------------|
-| handle    | VAR        | long                                   |             |
-| payload   | QUERY      | Node                                   |             |
-| user      | PRINCIPAL  | Principal                              |             |
-| return    |            | IProcessNodeInstance.NodeInstanceState |             |
+| Parameter | Param type | Data Type                              | Description                                                                                                                                 |
+|-----------|------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| handle    | VAR        | long                                   | Handle of the task to update                                                                                                                |
+| payload   | QUERY      | Node                                   | An XML document that is the "result" of the service.                                                                                        |
+| user      | PRINCIPAL  | Principal                              | A user with appropriate permissions                                                                                                         |
+| return    |            | IProcessNodeInstance.NodeInstanceState | the new state of the task. This may be different than requested, for example due to engine semantics. (either further, or no change at all) |
 
 ## Legend
 There are various parameter types available RestParam.ParamType:
