@@ -3,7 +3,7 @@
 
 | Method                                            | HTTP   | Path                                    | Description                                                             |
 |---------------------------------------------------|--------|-----------------------------------------|-------------------------------------------------------------------------|
-| [getProcesModelRefs](#getProcesModelRefs)         | GET    | /processModels?                         |                                                                         |
+| [getProcesModelRefs](#getProcesModelRefs)         | GET    | /processModels?                         | Get the list of all process models in the engine.                       |
 | [getProcessModel](#getProcessModel)               | GET    | /processModels/${handle}?               | Get the full process model content for the model with the given handle. |
 | [updateProcessModel](#updateProcessModel)         | POST   | /processModels/${handle}?               | Update the process model with the given handle.                         |
 | [postProcessModel](#postProcessModel)             | POST   | /processModels?                         | Add a process model to the system.                                      |
@@ -20,6 +20,8 @@
 
 
 ## <a name="getProcesModelRefs">getProcesModelRefs</a>
+Get the list of all process models in the engine. This will be limited to user
+owned ones. The list will contain only a summary of each model including name,
 
 **Path**: /processModels
 
