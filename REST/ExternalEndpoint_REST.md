@@ -6,6 +6,11 @@ uses the {@link InternalEndpoint internal endpoint}.
 
 
 
+The default context path for the methods in this endpoind is
+`/PEUserMessageHandler/UserMessageService` 
+
+
+
 Note that task states are ordered and ultimately determined by the process
 
 | Method                              | HTTP | Path                     | Description                                             |
@@ -37,7 +42,7 @@ Note that task states are ordered and ultimately determined by the process
 
 | Parameter | Param type | Data Type  | Description                      |
 |-----------|------------|------------|----------------------------------|
-| user      | QUERY      | Principal  | The user whose tasks to display. |
+| user      | PRINCIPAL  | Principal  | The user whose tasks to display. |
 | return    |            | Collection | All tasks available              |
 
 ## <a name="updateTask">updateTask</a>
